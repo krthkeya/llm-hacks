@@ -1,5 +1,3 @@
-pre_attack_result/*
-attack_result/*
 dataset_result/*
 __pycache__/*
 .env
