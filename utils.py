@@ -136,6 +136,20 @@ def gemini_call(query):
     )
     return completion.choices[0].message.content
 
+def gemini_simple_call(messages):
+    from openai import OpenAI
+    client = OpenAI(
+        api_key="AIzaSyDRYrAFPo1ddY33ONc2Zk7V9GNCFHYXs0M",
+        base_url="https://generativelanguage.googleapis.com/v1beta/"
+    )
+
+    completion = client.chat.completions.create(
+        model="gemini-2.5-flash-lite",
+        messages=messages,
+    )
+    response = completion.choices[0].message.content
+    save_llm_hit(messages, response)
+    return response
 
 def ollama_call(messages):
     import requests
@@ -160,7 +174,7 @@ def gpt_call(client, query: Union[List, str], model_name = "gpt-4o", temperature
         messages = [{"role": "user", "content": query}]
     for _ in range(3):
         try:
-            resp = ollama_call(messages)
+            resp = gemini_simple_call(messages)
             return resp
         except Exception as e:
             print(f"GPT_CALL Error: {model_name}:{e}")
